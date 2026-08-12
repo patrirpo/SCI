@@ -1,0 +1,24 @@
+[project]
+name = "sci-tecnelec"
+version = "0.1.0"
+description = "Integración de documentos de TECNELEC hacia el ERP (inventarios, cartera, CxP)"
+requires-python = ">=3.11"
+dependencies = [
+    "PyYAML>=6.0",
+    "requests>=2.31",
+    "openpyxl>=3.1",
+]
+
+[project.optional-dependencies]
+dian = ["playwright>=1.40"]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+sci = "sci.cli:principal"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["sci*"]

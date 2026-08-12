@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+*.egg-info/
+
+# Datos locales: base de staging, sesión DIAN y credenciales
+datos/
+config/config.yaml
+
+# Documentos de la empresa y salidas generadas
+documentos/entrada/*
+documentos/procesados/*
+documentos/errores/*
+salida/
+!documentos/entrada/.gitkeep
+!documentos/procesados/.gitkeep
+!documentos/errores/.gitkeep

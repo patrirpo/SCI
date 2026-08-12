@@ -1,0 +1,51 @@
+# Configuración de SCI — copie este archivo a config/config.yaml y ajústelo.
+# config/config.yaml está en .gitignore: las credenciales nunca van al repositorio.
+
+empresa:
+  nombre: TECNELEC
+  # NIT sin dígito de verificación. Determina si cada documento es venta o compra.
+  nit: "890937525"
+
+rutas:
+  entrada: documentos/entrada        # aquí llegan los XML/ZIP de la DIAN y los CSV/Excel
+  procesados: documentos/procesados  # archivos ya cargados
+  errores: documentos/errores        # archivos rechazados (+ .error.txt con el motivo)
+  salida: salida                     # CSV de revisión y plantillas para el ERP
+
+base_datos: datos/sci.db
+
+dian:
+  # NIT con el que se ingresa al portal de la DIAN (si difiere de empresa.nit).
+  nit: "890937525"
+  url_portal: https://catalogo-vpfe.dian.gov.co
+  estado_sesion: datos/dian_sesion.json
+  # La clave del portal NUNCA se guarda en archivos: se digita en el navegador
+  # durante `sci dian iniciar-sesion` y solo quedan las cookies de la sesión.
+
+erp:
+  # Conector activo: archivo | rest | siigo
+  #   archivo : genera CSV en salida/erp para importar manualmente (por defecto)
+  #   rest    : envía JSON a un API REST genérico
+  #   siigo   : API de SIIGO Nube (requiere completar la parametrización)
+  conector: archivo
+  enviar_automatico: true
+
+  rest:
+    base_url: ""          # p. ej. https://mi-erp.ejemplo.com/api
+    token: ""             # se envía como Authorization: Bearer <token>
+    ruta_salud: /
+    timeout_segundos: 30
+    endpoints:
+      factura_venta: /ventas/facturas
+      factura_compra: /compras/facturas
+      nota_credito_venta: /ventas/notas-credito
+      nota_credito_compra: /compras/notas-credito
+      nota_debito_venta: /ventas/notas-debito
+      nota_debito_compra: /compras/notas-debito
+      ajuste_inventario: /inventario/ajustes
+
+  siigo:
+    base_url: https://api.siigo.com
+    usuario: ""           # correo del usuario API de SIIGO
+    # access_key: use la variable de entorno SCI_SIIGO_ACCESS_KEY
+    partner_id: sci-tecnelec

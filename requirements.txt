@@ -1,0 +1,5 @@
+PyYAML>=6.0
+requests>=2.31
+openpyxl>=3.1
+# Descarga automática del portal DIAN (opcional):
+#   pip install playwright && playwright install chromium
